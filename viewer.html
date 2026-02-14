@@ -1,0 +1,111 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>GOODKIDS | المشاهد</title><meta name="theme-color" content="#0b67c2"/>
+<style>
+:root{--blue:#0b67c2;--red:#e53935;--ink:#0f172a;--muted:#64748b;--shadow:0 18px 50px rgba(2,28,78,.18);--radius:22px}
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,"Noto Kufi Arabic","Noto Sans Arabic";color:var(--ink);
+background:radial-gradient(1200px 700px at 10% 10%, rgba(42,168,255,.22), transparent 60%),
+radial-gradient(1200px 700px at 90% 80%, rgba(229,57,53,.12), transparent 55%),
+linear-gradient(180deg,#eaf6ff,#fff);min-height:100dvh;padding:18px}
+a{color:inherit} .top{width:min(1100px,100%);margin:0 auto 14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;text-decoration:none;border:1px solid rgba(15,23,42,.10);
+background:rgba(255,255,255,.75);box-shadow:0 10px 20px rgba(2,28,78,.08)}
+.wrap{width:min(1100px,100%);margin:0 auto;background:rgba(255,255,255,.65);border:1px solid rgba(15,23,42,.08);
+border-radius:calc(var(--radius) + 10px);box-shadow:var(--shadow);overflow:hidden;backdrop-filter:blur(10px)}
+header{padding:22px 22px 14px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center;min-width:min(520px,100%)} .logo{width:58px;height:58px;border-radius:18px;overflow:hidden;
+background:linear-gradient(135deg, rgba(11,103,194,.12), rgba(229,57,53,.08));border:1px solid rgba(15,23,42,.08);display:grid;place-items:center}
+.logo img{width:100%;height:100%;object-fit:cover} h1{margin:0;font-size:18px} .muted{color:var(--muted);font-size:13px;line-height:1.7;margin:3px 0 0}
+.sep{height:1px;background:rgba(15,23,42,.08)}
+.grid{padding:18px 22px 22px;display:grid;grid-template-columns:1.2fr .8fr;gap:16px} @media(max-width:940px){.grid{grid-template-columns:1fr}.brand{min-width:100%}}
+.card{background:rgba(255,255,255,.88);border:1px solid rgba(15,23,42,.08);border-radius:var(--radius);padding:16px;box-shadow:0 12px 30px rgba(2,28,78,.10)}
+.card h2{margin:0 0 12px;font-size:16px} .list{display:flex;flex-direction:column;gap:10px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:18px;border:1px dashed rgba(15,23,42,.14);background:rgba(255,255,255,.65);flex-wrap:wrap}
+.left{display:flex;align-items:center;gap:10px;min-width:min(560px,100%)} .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+border:1px solid rgba(15,23,42,.08);background:linear-gradient(135deg, rgba(11,103,194,.92), rgba(229,57,53,.88));box-shadow:0 12px 22px rgba(2,28,78,.16)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;border:1px solid rgba(15,23,42,.10);background:rgba(255,255,255,.84);text-decoration:none;white-space:nowrap}
+.qrBox{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px} @media(max-width:520px){.qrBox{grid-template-columns:1fr}}
+.qrCard{border-radius:18px;border:1px solid rgba(15,23,42,.10);background:rgba(255,255,255,.8);padding:12px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.qrCard canvas{width:92px;height:92px;border-radius:16px;border:1px solid rgba(15,23,42,.10);background:#fff}
+footer{padding:0 22px 18px;color:rgba(100,116,139,.95);font-size:12px}
+svg{display:block}
+</style></head><body>
+<div class="top"><a class="back" href="index.html">رجوع</a><a class="back" href="admin.html">لوحة الأدمن</a></div>
+<main class="wrap">
+<header><div class="brand"><div class="logo" id="logoBox"><span style="font-weight:900;color:var(--blue);font-size:18px">GK</span></div>
+<div><h1 id="companyName">GOODKIDS</h1><p id="companyTag" class="muted">عرض بيانات الشركة + QR + تواصل + مواقع</p></div></div></header>
+<div class="sep"></div>
+<section class="grid">
+<div class="card"><h2>أرقام التواصل</h2><div class="list" id="phonesList"></div></div>
+<div class="card"><h2>المواقع الجغرافية</h2><div class="list" id="locationsList"></div></div>
+<div class="card" style="grid-column:1/-1"><h2>تواصل اجتماعي + QR</h2><p class="muted" style="margin:0">اضغط على أي عنصر لفتح الرابط، أو امسح QR.</p>
+<div class="qrBox" id="socialQrBox"></div></div>
+</section>
+<footer>إن لم تظهر بيانات: افتح صفحة الأدمن وأضف البيانات ثم احفظ.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script>
+const ICONS={
+"link": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 14a5 5 0 0 1 0-7l1-1a5 5 0 0 1 7 7l-1 1" stroke="white" stroke-width="2" stroke-linecap="round"/><path d="M14 10a5 5 0 0 1 0 7l-1 1a5 5 0 1 1-7-7l1-1" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>`,
+"facebook": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 8h2V5h-2c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.3l.7-3H13V9c0-.6.4-1 1-1Z" fill="white"/></svg>`,
+"telegram": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 3 3.4 10.4c-1.2.5-1.2 1.2-.2 1.5l4.6 1.4 1.8 5.5c.2.6.3.8.8.8.5 0 .7-.2 1-.5l2.6-2.5 5.4 4c1 .6 1.7.3 2-1L23 4c.3-1.5-.5-2.1-2-1Z" fill="white" opacity=".95"/><path d="M9.2 13.3 18 7.8c.4-.2.8-.1.5.2l-7.2 6.5-.3 3.4" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/></svg>`,
+"whatsapp": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12.1c0 4.4-3.6 8-8 8-1.3 0-2.6-.3-3.7-.9L5 20l.9-3.1c-.7-1.2-1-2.5-1-3.8 0-4.4 3.6-8 8-8s8 3.6 8 8Z" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="M9.2 8.7c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1 2.9 1.1 3.1c.1.2 2 3.3 4.9 4.5 2.4 1 2.9.8 3.4.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.1-1.3-.1-.2-.2-.3-.5-.4l-2-.9c-.2-.1-.4-.1-.6.1l-.8 1c-.1.1-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.8-1.6-2.1-.1-.3 0-.5.1-.6l.6-.7c.1-.2.2-.3.1-.5l-.8-1.8Z" fill="white" opacity=".95"/></svg>`,
+"instagram": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3" stroke="white" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="white" stroke-width="2"/><circle cx="16.2" cy="7.8" r="1" fill="white"/></svg>`,
+"youtube": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12s0-3.3-.4-4.8c-.3-1-1.1-1.8-2.1-2.1C16.9 4.6 12 4.6 12 4.6s-4.9 0-6.5.5c-1 .3-1.8 1.1-2.1 2.1C3 8.7 3 12 3 12s0 3.3.4 4.8c.3 1 1.1 1.8 2.1 2.1 1.6.5 6.5.5 6.5.5s4.9 0 6.5-.5c1-.3 1.8-1.1 2.1-2.1.4-1.5.4-4.8.4-4.8Z" fill="white" opacity=".92"/><path d="M10.5 9.5 15.5 12l-5 2.5V9.5Z" fill="#0b67c2" opacity=".9"/></svg>`,
+"tiktok": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 3v10.2a3.8 3.8 0 1 1-3.1-3.7V6.2c-.8-.3-1.6-.4-2.4-.3A6 6 0 1 0 17 12.5V7.2c1.1.8 2.4 1.3 4 1.4V6.1c-2.4-.2-4.1-1.4-5-3.1H14Z" fill="white" opacity=".95"/></svg>`,
+"phone": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 3.5h3l1 4-2 1c1.2 2.7 3.4 4.9 6.1 6.1l1-2 4 1v3c0 1.1-.9 2-2 2C10.9 19.6 4.4 13.1 4.4 5.5c0-1.1.9-2 2.1-2Z" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>`,
+"pin": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-4.4 7-11a7 7 0 1 0-14 0c0 6.6 7 11 7 11Z" stroke="white" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="white" opacity=".9"/></svg>`,
+"store": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9h16l-1.2-5H5.2L4 9Z" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="M5 9v10h14V9" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="M9 19v-6h6v6" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>`,
+"factory": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20V10l6 4V10l6 4V6h6v14H3Z" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="M7 20v-3M11 20v-3M15 20v-3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>`
+};
+const KEY="GK_SITE_DATA_V1";
+function defaultData(){return {company:{name:"GOODKIDS",tagline:"ملابس أطفال - بيع بالجملة",logoText:"jooD",logoDataUrl:""},
+phones:[{label:"Sales",number:"+20 106 603 1078"},{label:"Sales",number:"+20 11 555 90838"},{label:"Factory",number:"+20 115 587 0489"}],
+locations:[{title:"العبور المنطقة الصناعية أ - نزلة الهاجر باك",maps:""},{title:"العبور سوق القماش",maps:""}],
+socials:[{name:"Facebook",url:"https://www.facebook.com/share/1AGzmfL28g/"},{name:"Telegram",url:"https://t.me/goodkids12"}]};}
+function load(){const raw=localStorage.getItem(KEY);if(!raw){const d=defaultData();localStorage.setItem(KEY,JSON.stringify(d));return d;}
+try{return JSON.parse(raw)}catch(e){const d=defaultData();localStorage.setItem(KEY,JSON.stringify(d));return d;}}
+function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+function normalizePhone(num){return String(num||"").trim().replace(/[^\d+]/g,"");}
+function detectSocial(s){const name=(s?.name||"").toLowerCase(), url=(s?.url||"").toLowerCase();
+if(url.includes("wa.me")||url.includes("whatsapp")||name.includes("whats")) return "whatsapp";
+if(url.includes("t.me")||url.includes("telegram")||name.includes("tele")) return "telegram";
+if(url.includes("facebook.com")||name.includes("face")) return "facebook";
+if(url.includes("instagram.com")||name.includes("insta")) return "instagram";
+if(url.includes("youtube.com")||url.includes("youtu.be")||name.includes("you")) return "youtube";
+if(url.includes("tiktok.com")||name.includes("tiktok")) return "tiktok";
+return "link";}
+function detectLocation(title){title=(title||"").toLowerCase();
+if(title.includes("مصنع")||title.includes("factory")) return "factory";
+if(title.includes("سوق")||title.includes("shop")||title.includes("store")||title.includes("محل")) return "store";
+return "pin";}
+const data=load();
+document.getElementById("companyName").textContent=data.company?.name||"—";
+document.getElementById("companyTag").textContent=data.company?.tagline||"";
+const logoBox=document.getElementById("logoBox");
+if(data.company?.logoDataUrl) logoBox.innerHTML='<img alt="logo" src="'+data.company.logoDataUrl+'">';
+else if(data.company?.logoText) logoBox.innerHTML='<span style="font-weight:900;color:var(--blue);font-size:18px">'+esc(data.company.logoText).slice(0,6)+'</span>';
+const phonesList=document.getElementById("phonesList");
+( data.phones||[] ).length ? phonesList.innerHTML=(data.phones||[]).map(p=>{
+const tel=normalizePhone(p.number||""), wa=tel.replace(/^\+/,"");
+return `<div class="item"><div class="left"><div class="ic">${ICONS.phone}</div><div><b>${esc(p.label||"رقم")}</b><small dir="ltr" style="color:var(--muted);display:block;margin-top:2px">${esc(p.number||"")}</small></div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="tel:${tel}">اتصال</a><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${wa}">واتساب</a></div></div>`}).join("")
+: phonesList.innerHTML='<p class="muted">لا يوجد أرقام.</p>';
+const locationsList=document.getElementById("locationsList");
+( data.locations||[] ).length ? locationsList.innerHTML=(data.locations||[]).map(l=>{
+const icon=detectLocation(l.title||"");
+const href=(l.maps&&l.maps.trim())?l.maps:("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(l.title||""));
+return `<div class="item"><div class="left"><div class="ic">${ICONS[icon]||ICONS.pin}</div><div><b>${esc(l.title||"موقع")}</b><small style="color:var(--muted)">فتح على Google Maps</small></div></div>
+<a class="btn" target="_blank" rel="noopener" href="${href}">فتح الخريطة</a></div>`}).join("")
+: locationsList.innerHTML='<p class="muted">لا يوجد مواقع.</p>';
+const box=document.getElementById("socialQrBox");
+( data.socials||[] ).length ? box.innerHTML=(data.socials||[]).map((s,i)=>{
+const icon=detectSocial(s);
+return `<div class="qrCard"><div style="display:flex;gap:10px;align-items:flex-start">
+<div class="ic" style="width:44px;height:44px">${ICONS[icon]||ICONS.link}</div>
+<div><b>${esc(s.name||"رابط")}</b><small style="display:block;color:var(--muted);direction:ltr;word-break:break-all;margin-top:2px">${esc(s.url||"")}</small>
+<div style="margin-top:8px"><a class="btn" target="_blank" rel="noopener" href="${esc(s.url||"#")}">فتح الرابط</a></div></div></div>
+<canvas id="qr_${i}"></canvas></div>`}).join("")
+: box.innerHTML='<p class="muted">لا يوجد روابط تواصل.</p>';
+(data.socials||[]).forEach((s,i)=>{const el=document.getElementById("qr_"+i); if(!el||!s.url) return; QRCode.toCanvas(el,s.url,{margin:1,width:180},()=>{});});
+</script></body></html>

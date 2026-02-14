@@ -1,0 +1,59 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>GOODKIDS | الروابط</title><meta name="theme-color" content="#0b67c2"/>
+<style>
+:root{--blue:#0b67c2;--red:#e53935;--ink:#0f172a;--muted:#64748b;--shadow:0 18px 50px rgba(2,28,78,.18);--radius:22px}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,"Noto Kufi Arabic","Noto Sans Arabic";color:var(--ink);
+background:radial-gradient(1200px 700px at 10% 10%, rgba(42,168,255,.22), transparent 60%),
+radial-gradient(1200px 700px at 90% 80%, rgba(229,57,53,.12), transparent 55%),
+linear-gradient(180deg,#eaf6ff,#fff);min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px}
+.frame{width:min(980px,100%);background:rgba(255,255,255,.65);border:1px solid rgba(15,23,42,.08);
+border-radius:calc(var(--radius) + 10px);box-shadow:var(--shadow);overflow:hidden;backdrop-filter:blur(10px)}
+header{padding:28px 26px 12px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:56px;height:56px;border-radius:16px;overflow:hidden;background:linear-gradient(135deg, rgba(11,103,194,.12), rgba(229,57,53,.08));
+border:1px solid rgba(15,23,42,.08);display:grid;place-items:center}
+.logo img{width:100%;height:100%;object-fit:cover}
+h1{margin:0;font-size:18px} p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.sep{height:1px;background:rgba(15,23,42,.08);margin:0 26px 18px}
+.content{padding:0 26px 26px;display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+@media(max-width:860px){.content{grid-template-columns:1fr}}
+.card{background:rgba(255,255,255,.86);border:1px solid rgba(15,23,42,.08);border-radius:var(--radius);padding:18px;box-shadow:0 12px 30px rgba(2,28,78,.10)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media(max-width:520px){.btns{grid-template-columns:1fr}}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 14px;border-radius:18px;border:1px solid rgba(15,23,42,.10);
+text-decoration:none;color:var(--ink);background:linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.80));
+box-shadow:0 10px 20px rgba(2,28,78,.08)}
+.ico{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;border:1px solid rgba(15,23,42,.08);
+background:linear-gradient(135deg, rgba(11,103,194,.18), rgba(229,57,53,.12))}
+footer{padding:0 26px 22px;color:rgba(100,116,139,.9);font-size:12px}
+</style></head><body>
+<main class="frame">
+<header><div class="brand"><div class="logo" id="logoBox"><span style="font-weight:900;color:var(--blue);font-size:18px">GK</span></div>
+<div><h1 id="companyName">GOODKIDS</h1><p id="companyTag">لوحة روابط احترافية + إدارة كاملة من داخل الموقع</p></div></div></header>
+<div class="sep"></div>
+<section class="content">
+<div class="card"><h2 style="margin:0;font-size:18px">اختر الرابط</h2>
+<p style="margin:8px 0 0;color:var(--muted);font-size:13.5px;line-height:1.7">ادخل على رابط الأدمن لتعديل كل شيء بدون أكواد.</p>
+<div class="btns">
+<a class="btn" href="viewer.html"><div><strong style="font-size:15px">رابط المشاهد</strong><br><span style="color:var(--muted);font-size:12px">عرض البيانات + QR</span></div>
+<div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 14a5 5 0 0 1 0-7l1-1a5 5 0 0 1 7 7l-1 1" stroke="white" stroke-width="2" stroke-linecap="round"/><path d="M14 10a5 5 0 0 1 0 7l-1 1a5 5 0 1 1-7-7l1-1" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div></a>
+<a class="btn" href="admin.html"><div><strong style="font-size:15px">رابط الأدمن</strong><br><span style="color:var(--muted);font-size:12px">لوحة الإدارة</span></div>
+<div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 1.5 20 6v12l-8 4.5L4 18V6l8-4.5Z" stroke="white" stroke-width="2"/><path d="M9 12h6" stroke="white" stroke-width="2" stroke-linecap="round"/><path d="M12 9v6" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div></a>
+</div></div>
+<div class="card"><h3 style="margin:0;font-size:16px">ملاحظة</h3><p style="margin:10px 0 0;color:var(--muted);font-size:13px;line-height:1.75">
+البيانات تحفظ داخل المتصفح. انقلها بين الأجهزة عبر تصدير/استيراد JSON من صفحة الأدمن.</p></div>
+</section>
+<footer>بيانات دخول الأدمن الافتراضية: <b>admin</b> / <b>admin123</b></footer>
+</main>
+<script>
+const KEY="GK_SITE_DATA_V1";const data=JSON.parse(localStorage.getItem(KEY)||"null");
+if(data?.company?.name) document.getElementById("companyName").textContent=data.company.name;
+if(data?.company?.tagline) document.getElementById("companyTag").textContent=data.company.tagline;
+const logoBox=document.getElementById("logoBox");
+if(data?.company?.logoDataUrl) logoBox.innerHTML='<img alt="logo" src="'+data.company.logoDataUrl+'">';
+else if(data?.company?.logoText) logoBox.innerHTML='<span style="font-weight:900;color:var(--blue);font-size:18px">'+escapeHtml(data.company.logoText).slice(0,6)+'</span>';
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]))}
+</script>
+</body></html>
